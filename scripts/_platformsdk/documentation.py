@@ -7,6 +7,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from .utm import start_links
 from typing import Any
 
 
@@ -126,6 +128,9 @@ def _operation_catalog(operations: list[dict[str, Any]]) -> str:
 
 def public_api_summary(config: dict[str, Any]) -> str:
     """Return the curated endpoint-area phrase used by package landing pages."""
+    if coverage := config.get("coverage_summary"):
+        return str(coverage)
+    # Previously generated package configurations only carried Java prose.
     description = str(config.get("java_description") or "")
     marker = " API, with "
     if marker in description:
@@ -243,6 +248,127 @@ def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tup
     elif platform == "tiktok":
         add("tiktok-search", {"keyword": "science"})
         add("tiktok-trending", {})
+    elif platform == "tiktok-mobile":
+        add("tiktok-mobile-feed", {})
+        add("tiktok-mobile-search-sug", {"keyword": "science"})
+    elif platform == "xiaohongshu":
+        add("xiaohongshu-explore", {})
+        add("xiaohongshu-search-suggest", {"keyword": "coffee"})
+    elif platform == "rednote":
+        add("rednote-explore", {})
+        add("rednote-search-suggest", {"keyword": "coffee"})
+    elif platform == "kick":
+        add("kick-categories", {})
+        add("kick-livestreams", {})
+    elif platform == "wattpad":
+        add("wattpad-search", {"query": "romance"})
+        add("wattpad-categories", {})
+    elif platform == "reelshort":
+        add("reelshort-home", {})
+        add("reelshort-search", {"keywords": "romance"})
+    elif platform == "dramabox":
+        add("dramabox-home", {})
+        add("dramabox-search", {"keyword": "romance"})
+    elif platform == "wallapop":
+        add("wallapop-filters", {"q": "bicycle"})
+        add("wallapop-categories", {})
+    elif platform == "jumia":
+        add("jumia-countries", {})
+        add("jumia-search", {"country": "ng", "q": "phone"})
+    elif platform == "cardmarket":
+        add("cardmarket-games", {})
+        add("cardmarket-catalog", {"q": "blue eyes"})
+    elif platform == "fanduel":
+        add("fanduel-casino-categories", {})
+        add("fanduel-racing-tracks", {})
+    elif platform == "fussballde":
+        add("fussballde-club-search", {"text": "Bayern"})
+        add("fussballde-national-top-scorers", {})
+    elif platform == "opendota":
+        add("opendota-heroes", {})
+        add("opendota-pro-matches", {})
+    elif platform == "cricbuzz":
+        add("cricbuzz-matches", {})
+        add("cricbuzz-schedule", {})
+    elif platform == "gosugamers":
+        add("gosugamers-games", {})
+        add("gosugamers-matches", {})
+    elif platform == "lolesports":
+        add("lolesports-schedule", {"hl": "en-US"})
+        add("lolesports-leagues", {})
+    elif platform == "vlr":
+        add("vlr-matches", {})
+        add("vlr-events", {})
+    elif platform == "bo3":
+        add("bo3-match-history", {})
+        add("bo3-economy-baseline", {})
+    elif platform == "modrinth":
+        add("modrinth-search", {"query": "sodium", "limit": 5})
+        add("modrinth-statistics", {})
+    elif platform == "openligadb":
+        add("openligadb-leagues", {"season": 2026})
+        add("openligadb-sports", {})
+        add("openligadb-result-types", {})
+    elif platform == "speedrun":
+        add("speedrun-games", {"name": "Super Mario 64", "max": 5})
+        add("speedrun-resource-options", {})
+    elif platform == "fortnite":
+        add("fortnite-genres", {})
+        add("fortnite-islands", {"size": 5})
+    elif platform == "lichess":
+        add("lichess-enums", {})
+        add("lichess-puzzle-daily", {})
+    elif platform == "liquipedia":
+        add("liquipedia-wikis", {})
+        add("liquipedia-search", {"wiki": "counterstrike", "q": "Major", "srlimit": "5"})
+    elif platform == "chesscom":
+        add("chesscom-puzzle", {})
+        add("chesscom-puzzle-random", {})
+    elif platform == "nba":
+        add("nba-games", {})
+        add("nba-enums", {})
+    elif platform == "faceit":
+        add("faceit-games", {})
+        add("faceit-banlist-stats", {})
+    elif platform == "mlb":
+        add("mlb-discovery", {})
+        add("mlb-editorial-feed", {"slug": "mlb"})
+    elif platform == "yahoo-sports":
+        add("yahoo-sports-dropdown-catalog", {})
+        add("yahoo-sports-game", {"league": "nfl"})
+    elif platform == "yahoo-finance":
+        add("yahoo-finance-calendars", {})
+        add("yahoo-finance-industries", {})
+    elif platform == "draftkings":
+        add("draftkings-casino-directory", {})
+        add("draftkings-casino-slots-guide", {})
+    elif platform == "rottentomatoes":
+        add("rottentomatoes-browse-filters", {})
+        add("rottentomatoes-browse-movies", {"list": "movies_in_theaters"})
+    elif platform == "x":
+        add("x-trending", {})
+        add("x-post", {"id": "1234567890"})
+    elif platform == "instagram":
+        add("instagram-profile", {"username": "instagram"})
+        add("instagram-post", {"id": "0", "post_id": "C0ffee12345"})
+    elif platform == "linkedin":
+        add("linkedin-product-categories", {})
+        add("linkedin-company", {"id": "microsoft"})
+    elif platform == "luma":
+        add("luma-categories", {})
+        add("luma-places", {"latitude": 40.7128, "longitude": -74.0060})
+    elif platform == "booksy":
+        add("booksy-categories", {"country": "us"})
+        add("booksy-businesses", {"query": "barber", "country": "us", "page_size": 10})
+    elif platform == "fever":
+        add("fever-top-cities", {})
+        add("fever-cities", {"query": "New York"})
+    elif platform == "boardgamegeek":
+        add("boardgamegeek-taxonomy", {})
+        add("boardgamegeek-game", {"id": "13"})
+    elif platform == "klook":
+        add("klook-categories", {})
+        add("klook-search", {"query": "museum", "city_id": 28})
     elif platform == "amazon":
         add("amazon-search", {"k": "wireless headphones"})
         add("amazon-suggest", {"keyword": "wireless headphones"})
@@ -474,6 +600,46 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         "appstore": "47 5 * * *",
         "airbnb": "57 5 * * *",
         "spotify": "07 6 * * *",
+        "tiktok-mobile": "17 6 * * *",
+        "xiaohongshu": "22 6 * * *",
+        "rednote": "27 6 * * *",
+        "kick": "32 6 * * *",
+        "wattpad": "37 6 * * *",
+        "reelshort": "42 6 * * *",
+        "dramabox": "47 6 * * *",
+        "wallapop": "52 6 * * *",
+        "jumia": "57 6 * * *",
+        "cardmarket": "02 7 * * *",
+        "fanduel": "07 7 * * *",
+        "fussballde": "12 7 * * *",
+        "opendota": "17 7 * * *",
+        "cricbuzz": "22 7 * * *",
+        "gosugamers": "27 7 * * *",
+        "lolesports": "32 7 * * *",
+        "vlr": "37 7 * * *",
+        "bo3": "42 7 * * *",
+        "modrinth": "47 7 * * *",
+        "openligadb": "52 7 * * *",
+        "speedrun": "57 7 * * *",
+        "fortnite": "02 8 * * *",
+        "lichess": "07 8 * * *",
+        "liquipedia": "12 8 * * *",
+        "chesscom": "17 8 * * *",
+        "nba": "22 8 * * *",
+        "faceit": "27 8 * * *",
+        "mlb": "32 8 * * *",
+        "yahoo-sports": "37 8 * * *",
+        "yahoo-finance": "42 8 * * *",
+        "draftkings": "47 8 * * *",
+        "rottentomatoes": "52 8 * * *",
+        "x": "57 8 * * *",
+        "instagram": "02 9 * * *",
+        "linkedin": "07 9 * * *",
+        "luma": "12 9 * * *",
+        "booksy": "17 9 * * *",
+        "fever": "22 9 * * *",
+        "boardgamegeek": "27 9 * * *",
+        "klook": "32 9 * * *",
     }
     try:
         sync_cron = sync_schedules[platform]
@@ -483,7 +649,9 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
     oidc_dispatch_input, oidc_validation_job = _npm_oidc_validation_values(platform)
     return {
         "PLATFORM": platform,
+        "CONTEXT7_LIBRARY": f"/crawlora-org/crawlora-{platform}",
         "DISPLAY_NAME": display,
+        "API_PATH_PREFIX": str(config.get("api_path_prefix", "/" + platform + "/")),
         "CLASS_NAME": cls,
         "ASYNC_CLASS_NAME": async_cls,
         "NPM_NAME": npm,
@@ -501,6 +669,16 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         "DOCS_URL": f"{repo}/blob/main/docs/usage.md",
         "JS_EXAMPLE_URL": f"{repo}/blob/main/examples/javascript.mjs",
         "PYTHON_EXAMPLE_URL": f"{repo}/blob/main/examples/python.py",
+        "PYTHON_HOWTO": (
+            "## Track a domain's Bing ranking\n\n"
+            f"The [CSV example]({repo}/blob/main/examples/bing_rank_csv.py) checks up to three pages at a fixed country and "
+            "language. It records the first matching rank, or leaves it blank if the domain is outside the "
+            "checked results. With the package installed and `CRAWLORA_API_KEY` set, run from the repository root:\n\n"
+            "```sh\n"
+            "python examples/bing_rank_csv.py 'open source web crawler' example.com > ranking.csv\n"
+            "```\n\n"
+            if platform == "bing" else ""
+        ),
         "VERSION": version,
         "CONTRACT_REVISION": str(config.get("contract_revision") or version),
         "OPERATION_COUNT": str(len(operations)),
@@ -596,10 +774,14 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
         ".github/workflows/ci.yml": "ci.yml.tmpl",
         ".github/workflows/release.yml": "release.yml.tmpl",
         ".github/workflows/sync-contract.yml": "sync-contract.yml.tmpl",
+        ".github/workflows/context7-refresh.yml": "context7-refresh.yml.tmpl",
         "examples/javascript.mjs": "javascript-example.mjs.tmpl",
         "examples/python.py": "python-example.py.tmpl",
     }
     for output, template_name in template_map.items():
+        # Earlier public package snapshots manage Context7 separately.
+        if output == ".github/workflows/context7-refresh.yml" and not (template_root / template_name).is_file():
+            continue
         target = root / output
         target.parent.mkdir(parents=True, exist_ok=True)
         if template_name == "javascript-example.mjs.tmpl":
@@ -609,7 +791,19 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
         elif output == "CHANGELOG.md":
             content = _changelog(config, template_root / template_name, values)
         else:
-            content = _template(template_root / template_name, values)
+            surface = {
+                "README.md": ("github", "repository"),
+                "javascript/README.md": ("npm", "javascript"),
+                "python/README.md": ("pypi", "python"),
+            }.get(output)
+            template_values = values
+            if surface:
+                source, language = surface
+                template_values = {**values, "START_LINKS": start_links(source, platform, language)}
+            content = _template(template_root / template_name, template_values)
         if re.search(r"\{\{[A-Z][A-Z_]*\}\}", content):
             raise ValueError(f"unresolved documentation template value in {template_name}")
         target.write_text(content.rstrip() + "\n", encoding="utf-8")
+    if platform == "bing":
+        source = template_root / "bing_rank_csv.py.tmpl"
+        (root / "examples" / "bing_rank_csv.py").write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
