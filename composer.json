@@ -1,6 +1,6 @@
 {
   "name": "crawlora/airbnb",
-  "description": "Crawlora Airbnb API client with 7 endpoints for listing search, room details, calendars and reviews, and host profiles, listings and reviews",
+  "description": "PHP client for Crawlora's hosted Airbnb API. Access listing search, room details, calendars and reviews, and host profiles, listings and reviews.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -40,6 +40,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=airbnb-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-airbnb",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=airbnb-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-airbnb/blob/main/php/README.md"
   }
 }
